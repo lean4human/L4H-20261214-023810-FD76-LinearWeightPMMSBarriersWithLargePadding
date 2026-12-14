@@ -1,0 +1,119 @@
+{
+  "clauses": [
+    {
+      "excerpt": "The constants $C,q,M_0,T$ may depend on $B$ and are shared by all admissible triples $(n,m,r)$. The profile may depend on the triple.",
+      "id": "uniform-constants",
+      "lean_fragment": "∀ B : ℕ, 0 < B →\n    ∃ (C M₀ T : ℕ) (q : ℚ),\n      0 < C ∧ 0 < M₀ ∧ 0 < T ∧ 0 < q ∧ q < 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$m=n+6+r$, $m\\le Bn$, $m\\ge M_0$ and $r\\ge T\\sqrt m$",
+      "id": "large-padding-regime",
+      "lean_fragment": "∀ n m r : ℕ,\n        3 ≤ n → m = n + 6 + r → m ≤ B * n → M₀ ≤ m →\n        T ^ 2 * m ≤ r ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Every entry $w_{ig}$ is a positive integer at most $Cm$.",
+      "id": "positive-linear-weights",
+      "lean_fragment": "∃ weights : Matrix (Fin n) (Fin m) ℕ,\n          (∀ i g, 0 < weights i g ∧ weights i g ≤ C * m)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each agent strictly ranks all goods by singleton value. Any two agents induce different orders, so some pair of goods is ranked in opposite order by those agents.",
+      "id": "distinct-strict-rankings",
+      "lean_fragment": "(∀ i, Function.Injective (weights i)) ∧\n          (∀ i j : Fin n, i ≠ j →\n            ∃ g h : Fin m, weights i g < weights i h ∧ weights j h < weights j g)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The matrix $w$ has row rank $n$ over $\\mathbb R$.",
+      "id": "full-real-row-rank",
+      "lean_fragment": "(let realWeights : Matrix (Fin n) (Fin m) ℝ := fun i g => (weights i g : ℝ)\n           realWeights.rank = n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each complete allocation $A$ assigns every good to exactly one agent and allows empty bundles.",
+      "id": "complete-allocations",
+      "lean_fragment": "(∀ owner : Fin m → Fin n,\n            let bundle (i : Fin n) : Finset (Fin m) :=\n              Finset.univ.filter (fun g => owner g = i)\n            let value (i : Fin n) (goods : Finset (Fin m)) : ℕ :=\n              goods.sum (weights i)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Then $\\mu_i^2(S)=\\max_{U\\subseteq S}\\min\\{v_i(U),v_i(S\\setminus U)\\}$.",
+      "id": "pair-benchmark",
+      "lean_fragment": "let pool := bundle i ∪ bundle j\n               let benchmark :=\n                 pool.powerset.sup (fun side => min (value i side) (value i (pool \\ side)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $q<1$, the required bound says every complete allocation has an ordered pair with a positive benchmark and $v_i(A_i)\\le q\\,\\mu_i^2(A_i\\cup A_j)$.",
+      "id": "pmms-barrier",
+      "lean_fragment": "∃ i j : Fin n, i ≠ j ∧\n              (let pool := bundle i ∪ bundle j\n               let benchmark :=\n                 pool.powerset.sup (fun side => min (value i side) (value i (pool \\ side)))\n               0 < benchmark ∧\n                 (value i (bundle i) : ℚ) ≤ q * (benchmark : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-6cc143710326fa6540f2968ce8398a5bc488d5af",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition gives explicit uniform quantifiers and states the requirements for one additive valuation profile at each eligible size.",
+      "credit": "Haoyu Wu, Zhe Hou and Jin Song Dong posed the question in the first version of their preprint. Their construction gives the required rankings and rank with a weight bound that includes a quadratic term in the padding.",
+      "motivation": "A fair division obstruction can persist after adding goods. This question asks whether it can persist with weights that grow only linearly with the number of goods when there is substantial padding and the ratio of goods to agents stays bounded.",
+      "statement": "Fix a positive integer upper bound $B$ on the ratio of goods to agents. Do there exist positive integers $C,M_0,T$ and a rational $q$ with $0<q<1$ such that, for every $n\\ge 3$ and $r\\ge 0$ with $m=n+6+r$, $m\\le Bn$, $m\\ge M_0$ and $r\\ge T\\sqrt m$, there is a single additive valuation profile $w$ on $n$ agents and $m$ goods with all of the following properties?\n\n- Every entry $w_{ig}$ is a positive integer at most $Cm$.\n- Each agent strictly ranks all goods by singleton value. Any two agents induce different orders, so some pair of goods is ranked in opposite order by those agents.\n- The matrix $w$ has row rank $n$ over $\\mathbb R$.\n- Its optimal pairwise maximin share (PMMS) score satisfies $\\rho(w)\\le q$.\n\nThe constants $C,q,M_0,T$ may depend on $B$ and are shared by all admissible triples $(n,m,r)$. The profile may depend on the triple.\n\n> Fourth, decide whether distinct full-rank strict rankings admit a uniform barrier below one with $O(m)$ weights when $m/n$ is bounded and $r=\\omega(\\sqrt m)$",
+      "title": "Linear-weight PMMS barriers with large padding"
+    },
+    "zh": {
+      "contribution": "冻结命题明确给出统一量词，并要求在每个合格规模用同一个加性估值剖面满足所有条件。",
+      "credit": "Haoyu Wu、Zhe Hou 与 Jin Song Dong 在预印本初版提出本问。他们的构造满足排序和秩的要求，权重界含有填充量的二次项。",
+      "motivation": "加入物品后，公平分配仍可能受阻。本题问，当填充量较大且物品数与代理人数之比有界时，权重只随物品数线性增长能否维持这一屏障。",
+      "statement": "固定物品数与代理人数之比的一个正整数上界 $B$。是否存在正整数 $C,M_0,T$ 和满足 $0<q<1$ 的有理数 $q$，使得对每个满足 $n\\ge 3$、$r\\ge 0$、$m=n+6+r$、$m\\le Bn$、$m\\ge M_0$ 和 $r\\ge T\\sqrt m$ 的规模，都能在 $n$ 名代理人和 $m$ 件物品上选出一个加性估值剖面 $w$，同时满足以下条件？\n\n- 每个权重 $w_{ig}$ 都是至多 $Cm$ 的正整数。\n- 每名代理人的单件物品价值严格排序，且任意两名代理人的排序不同，即至少有一对物品在两人的排序中次序相反。\n- 权重矩阵 $w$ 在实数域上的行秩为 $n$。\n- 最优两两最大最小份额（PMMS）得分满足 $\\rho(w)\\le q$。\n\n常数 $C,q,M_0,T$ 可依赖于 $B$，对该上界下的所有合格三元组 $(n,m,r)$ 通用。估值剖面可随三元组选择。",
+      "title": "线性权重下的大填充量 PMMS 屏障"
+    }
+  },
+  "repository": "lean4human/L4H-20261214-023810-FD76-LinearWeightPMMSBarriersWithLargePadding",
+  "review_scope": {
+    "boundary_cases": "B 等于一时规模条件为空。两个阈值均为包含端点的下界，平方条件保留等号。空包和零基准按论文约定处理。",
+    "correspondence": {
+      "conclusion": "每个合格三元组选一个正整数权重矩阵。矩阵同时满足线性上界、两两不同严格排序、实数域满行秩和低于一的统一最优 PMMS 上界。",
+      "correspondence": "固定 B，记 G(C,q;n,m,r) 为该规模存在满足全部条件的同一剖面。固定 C、q 后，若存在 M₀、T，使每个满足 m≥M₀、r/√m≥T 的合格三元组满足 G，则对任何 m→∞、r/√m→∞ 的合格序列，G 最终成立。反向若任意 M₀、T 都失败，对每个正整数 k 以 M₀、T 至少为 k 选取一个不满足 G 的合格三元组，就得到两坐标同时趋于无穷的失败序列。若把 C、q 置于全称序列之后，由于 G 对两界单调，等价性仍成立。假定统一存在式失败，取 k≥2，对 C=k、q=1−1/k、M₀=T=k 选取失败三元组。这一序列最终支配任意固定 C、q 的界，所以这些常数也不能使 G 在该序列上最终成立。",
+      "definitions": "§2 及定义一给出标记完整分配、两份最大最小基准与 PMMS 得分。定理五提供正整数权重、严格排序、实数域行秩以及额外填充量的语境。",
+      "hypotheses": "用任意正整数 B 固定比率上界，并要求 n≥3、m=n+6+r、m≤Bn、m≥M₀、T²m≤r²。",
+      "reviewer": "site-review-VZpRt8Oynmg4q_GWF_DHsAF5IHUfYlXf32JQWsRT5lU",
+      "scope": "原文 §6 第四问首支。附录 B.3 关于比率无界的必要界用于交代来源语境，盈余六定理处理第四问末支。",
+      "source_statement": "arXiv:2612.14349v1 的 §6 第四问首支位于 PDF 第七页右栏至第八页左栏。此处在物品数与代理人数之比有界、大填充的范围内询问线性整数权重的统一屏障。"
+    },
+    "dependencies": "定理五和附录 B.3 给出排序、秩、填充语境和部分结果。定义一及第二节给出分配与得分约定。",
+    "domains": "n、m、r、B 和三个整数常数属于自然数，零与一之间的屏障取有理数，秩在实数域计算。",
+    "nonvacuity": "对每个整数 B 至少为二，取 n=N、m=2N、r=N−6，可使 m 和 r/√m 同时任意大。",
+    "preparer": "site-publication-6cc143710326fa6540f2968ce8398a5bc488d5af",
+    "reviewer": "site-review-VZpRt8Oynmg4q_GWF_DHsAF5IHUfYlXf32JQWsRT5lU",
+    "source_sha256": "4c37260f653da243733c804e24e36d959642d81aef8cbc13018c1870e761de1d",
+    "target_digest": "cb40fcb663ca7ae98146d2cc45f95b4e0fb9b381b8c6ff13ba82cfa77776e6d6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haoyu Wu",
+      "Zhe Hou",
+      "Jin Song Dong"
+    ],
+    "locator": "arXiv:2612.14349v1, §6, fourth question, first branch, PDF page 7 right column through page 8 left column. Theorem 5 and §2 specify the padding and PMMS conventions.",
+    "path": "README.md",
+    "prior_credit": "Wu, Hou and Dong posed this question in the first version of the preprint on 9 December 2026. Their Theorem 5 supplies the structural conditions and a uniform barrier with a weight bound that includes a quadratic padding term.",
+    "revision": "6cc143710326fa6540f2968ce8398a5bc488d5af",
+    "sha256": "4c37260f653da243733c804e24e36d959642d81aef8cbc13018c1870e761de1d"
+  },
+  "source_digest": "4c37260f653da243733c804e24e36d959642d81aef8cbc13018c1870e761de1d",
+  "sources": {
+    "README.md": {
+      "sha256": "4c37260f653da243733c804e24e36d959642d81aef8cbc13018c1870e761de1d"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ B : ℕ, 0 < B →\n    ∃ (C M₀ T : ℕ) (q : ℚ),\n      0 < C ∧ 0 < M₀ ∧ 0 < T ∧ 0 < q ∧ q < 1 ∧\n      ∀ n m r : ℕ,\n        3 ≤ n → m = n + 6 + r → m ≤ B * n → M₀ ≤ m →\n        T ^ 2 * m ≤ r ^ 2 →\n        ∃ weights : Matrix (Fin n) (Fin m) ℕ,\n          (∀ i g, 0 < weights i g ∧ weights i g ≤ C * m) ∧\n          (∀ i, Function.Injective (weights i)) ∧\n          (∀ i j : Fin n, i ≠ j →\n            ∃ g h : Fin m, weights i g < weights i h ∧ weights j h < weights j g) ∧\n          (let realWeights : Matrix (Fin n) (Fin m) ℝ := fun i g => (weights i g : ℝ)\n           realWeights.rank = n) ∧\n          (∀ owner : Fin m → Fin n,\n            let bundle (i : Fin n) : Finset (Fin m) :=\n              Finset.univ.filter (fun g => owner g = i)\n            let value (i : Fin n) (goods : Finset (Fin m)) : ℕ :=\n              goods.sum (weights i)\n            ∃ i j : Fin n, i ≠ j ∧\n              (let pool := bundle i ∪ bundle j\n               let benchmark :=\n                 pool.powerset.sup (fun side => min (value i side) (value i (pool \\ side)))\n               0 < benchmark ∧\n                 (value i (bundle i) : ℚ) ≤ q * (benchmark : ℚ)))\n",
+    "state": "preparing",
+    "target_digest": "cb40fcb663ca7ae98146d2cc45f95b4e0fb9b381b8c6ff13ba82cfa77776e6d6"
+  },
+  "target_id": "proposition"
+}

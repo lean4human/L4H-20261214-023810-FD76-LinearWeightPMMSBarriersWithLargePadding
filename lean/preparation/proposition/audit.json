@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "B 等于一时，物品数至少比人数多六，所以可行域为空。",
+      "clause": "uniform-constants",
+      "conclusion": "可把正实权重系数上调到正整数，也可把低于一的屏障上调到零与一之间的有理数，且保留见证。",
+      "definitions": "C 是按物品总数计的权重系数，q 是最优 PMMS 得分的共同上界。",
+      "dependencies": "用权重界与得分界对 C、q 的单调性。",
+      "hypotheses": "B 为正整数。任意有限实数比率上界都可用更大的正整数上界覆盖。",
+      "nonvacuity": "每个整数 B 大于等于二时，可以取 m 等于两倍 n，使 n 任意大并使归一化填充趋于无穷。",
+      "quantifiers": "先给定 B，选出通用于该比率上界下全部三元组的 C、q 和两个阈值，再按三元组选剖面。",
+      "scope_and_credit": "对应论文第四问首支中的统一屏障和线性权重要求。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "平方不等式允许阈值处取等号。正阈值和正的 m 排除 r 等于零。有限阈值区域可以包含归一化填充有界的序列。",
+      "clause": "large-padding-regime",
+      "conclusion": "自然数非负，平方不等式与 r 至少为 T 倍根号 m 等价。若每个阈值方框均有失败点，按两个阈值同时增大即可选出失败序列。",
+      "definitions": "r 是盈余六之后的额外物品数。m 是物品总数。",
+      "dependencies": "在固定物品与人数约束下作反证取序列。两个渐近坐标均有可数共尾阈值。",
+      "hypotheses": "n 至少为三，r 为自然数，并满足尺寸等式和比率约束。",
+      "nonvacuity": "取 n 等于 N、m 等于两倍 N、r 等于 N 减六。对 B 至少为二，这族最终满足给定的两个正阈值。",
+      "quantifiers": "对固定 B、C、q，二元有限阈值等价于对每条 m 与 r 除以根号 m 同时趋于无穷的合格序列最终成立。",
+      "scope_and_credit": "承接论文第四问首支与定理五的填充量记号。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零权重由正性排除，恰等于上界的权重允许。",
+      "clause": "positive-linear-weights",
+      "conclusion": "每项介于一与线性上界之间，包含端点。后续结构与得分条件都作用于这个矩阵。",
+      "definitions": "矩阵元素是单件物品的估值，集合估值用元素求和。",
+      "dependencies": "论文定理五的正整数估值语境，以及附录 B.3 的权重下界。",
+      "hypotheses": "行列数分别为人数和物品数，元素属于自然数。",
+      "nonvacuity": "在 m 个物品上严格整数排序至少需要 m 个可用正整数，线性上界与该必要尺度相容。",
+      "quantifiers": "对每个合格三元组，存在一个矩阵，所有行列共用同一个上界。",
+      "scope_and_credit": "论文定理五提供正整数构造，含二次填充项的界留出了首支所问的线性界。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "同一代理人不触发反序要求，严格不等式自动保证见证物品互异。",
+      "clause": "distinct-strict-rankings",
+      "conclusion": "两行给出的严格全序不同，当且仅当某对物品的相对次序相反。",
+      "definitions": "单件整数估值给出全序，行单射排除并列。",
+      "dependencies": "有限全序及自然数上的严格比较。",
+      "hypotheses": "比较使用同一权重矩阵的单件物品值。",
+      "nonvacuity": "物品至少有九件，确有互异物品和互异代理人可比较。",
+      "quantifiers": "每一行都要单射，每对不同代理人各有一对物品见证次序相反。",
+      "scope_and_credit": "对应第四问首支的两两不同严格排序，由论文定理五说明其结构含义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "矩阵允许长方形，满行秩不要求满列秩。",
+      "clause": "full-real-row-rank",
+      "conclusion": "秩等于行数，即实数域满行秩。",
+      "definitions": "逐项把自然数权重嵌入实数域，再取矩阵秩。",
+      "dependencies": "有限实矩阵的秩与行秩一致。",
+      "hypotheses": "矩阵有 n 行和 m 列，其中 m 大于 n。",
+      "nonvacuity": "列数多于行数，尺寸约束允许实数域满行秩。",
+      "quantifiers": "对每个合格三元组的见证矩阵检验实秩。",
+      "scope_and_credit": "对应第四问首支的满秩要求与定理五的实数域口径。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "归属函数可以不满射，空包的求和为零。",
+      "clause": "complete-allocations",
+      "conclusion": "归属函数与允许空包的完整标记分配相互对应。",
+      "definitions": "代理人的包是它的原像，包价值是该代理人在包中物品上的权重总和。",
+      "dependencies": "用有限集合的筛选和求和实现标记分配与加性估值。",
+      "hypotheses": "归属函数处处定义，且同一物品只有一个归属。",
+      "nonvacuity": "n 至少为三，因此存在归属函数，包括把全部物品分给同一人的分配。",
+      "quantifiers": "遍历从全体物品到代理人的所有归属函数。",
+      "scope_and_credit": "论文第二节和定义一给出完整分配与包价值的约定。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "允许任一侧为空，基准可以为零。正性测试在得分条款中处理。",
+      "clause": "pair-benchmark",
+      "conclusion": "有限自然数上确界就是论文的两份最大最小基准。",
+      "definitions": "二分两侧在同一个代理人的估值下取较小值，再对此取最大。",
+      "dependencies": "有限幂集枚举以及相对于配对合包取差集。",
+      "hypotheses": "合包有限，含空集在内的幂集始终非空。",
+      "nonvacuity": "把物品分给单一代理人时，含该代理人的配对合包有多个物品，可切出两侧均正的二分。",
+      "quantifiers": "在每个有序对的合包上取全部子集二分的最优值。",
+      "scope_and_credit": "对应论文第二节的两份最大最小定义。",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "零基准配对不计分。若没有正基准配对，分配得分为一，与 q 的上界不相容。",
+      "clause": "pmms-barrier",
+      "conclusion": "最优得分至多 q 当且仅当每个分配至少有一对正基准配对的比值至多 q。乘以正基准得到 Lean 中的有理数乘法不等式。",
+      "definitions": "分配得分取一及所有正基准配对比值的最小值，剖面最优得分取所有完整分配的最大值。",
+      "dependencies": "有限最值、一的截断和正分母乘法保序。",
+      "hypotheses": "q 严格低于一，选中的有序对基准严格为正。",
+      "nonvacuity": "全分配、配对和切分均为有限集合，取最优值与见证有序对不涉及极限。",
+      "quantifiers": "在同一个剖面下对所有完整分配，每个分配可选自己的不同代理人有序对。",
+      "scope_and_credit": "论文第二节和定义一提供得分口径，第四问首支要求跨规模的共同屏障。",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "72f69590711a0ef534de261bb9e8f156cd3d13f8ba53e7804cef30b03a22891d",
+  "repository": "lean4human/L4H-20261214-023810-FD76-LinearWeightPMMSBarriersWithLargePadding",
+  "reviewer_operation": "site-review-VZpRt8Oynmg4q_GWF_DHsAF5IHUfYlXf32JQWsRT5lU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "冻结题面和目标逐条覆盖原文首支的结构、权重与得分要求。正整数权重的口径承接定理五与附录 B.3。固定 B，记 G(C,q;n,m,r) 为该规模存在满足全部条件的同一剖面。固定 C、q 后，若存在 M₀、T，使每个满足 m≥M₀、r/√m≥T 的合格三元组满足 G，则对任何 m→∞、r/√m→∞ 的合格序列，G 最终成立。反向若任意 M₀、T 都失败，对每个正整数 k 以 M₀、T 至少为 k 选取一个不满足 G 的合格三元组，就得到两坐标同时趋于无穷的失败序列。若把 C、q 置于全称序列之后，由于 G 对两界单调，等价性仍成立。假定统一存在式失败，取 k≥2，对 C=k、q=1−1/k、M₀=T=k 选取失败三元组。这一序列最终支配任意固定 C、q 的界，所以这些常数也不能使 G 在该序列上最终成立。有限阈值可以包含 r/√m 有界的三元组序列，因为全称渐近断言的失败恰好能由任意远处的失败点组成一条序列。定理五的构造仍缺所需线性界。题目作为开放问题登记。",
+  "source_digest": "4c37260f653da243733c804e24e36d959642d81aef8cbc13018c1870e761de1d",
+  "target_id": "proposition"
+}
