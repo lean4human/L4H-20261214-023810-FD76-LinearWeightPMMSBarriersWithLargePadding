@@ -9,5 +9,35 @@
   "harness_revision": "4b61356bc65d05ed90cee2f342db5cae1e8c2381",
   "repository": "lean4human/L4H-20261214-023810-FD76-LinearWeightPMMSBarriersWithLargePadding",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "state": "preparing",
+      "target_digest": "cb40fcb663ca7ae98146d2cc45f95b4e0fb9b381b8c6ff13ba82cfa77776e6d6",
+      "source": {
+        "revision": "6cc143710326fa6540f2968ce8398a5bc488d5af",
+        "path": "README.md",
+        "sha256": "4c37260f653da243733c804e24e36d959642d81aef8cbc13018c1870e761de1d",
+        "authors": [
+          "Haoyu Wu",
+          "Zhe Hou",
+          "Jin Song Dong"
+        ],
+        "locator": "arXiv:2612.14349v1, §6, fourth question, first branch, PDF page 7 right column through page 8 left column. Theorem 5 and §2 specify the padding and PMMS conventions.",
+        "prior_credit": "Wu, Hou and Dong posed this question in the first version of the preprint on 9 December 2026. Their Theorem 5 supplies the structural conditions and a uniform barrier with a weight bound that includes a quadratic padding term."
+      },
+      "reading": {
+        "en": {
+          "statement": "Fix a positive integer upper bound $B$ on the ratio of goods to agents. Do there exist positive integers $C,M_0,T$ and a rational $q$ with $0<q<1$ such that, for every $n\\ge 3$ and $r\\ge 0$ with $m=n+6+r$, $m\\le Bn$, $m\\ge M_0$ and $r\\ge T\\sqrt m$, there is a single additive valuation profile $w$ on $n$ agents and $m$ goods with all of the following properties?\n\n- Every entry $w_{ig}$ is a positive integer at most $Cm$.\n- Each agent strictly ranks all goods by singleton value. Any two agents induce different orders, so some pair of goods is ranked in opposite order by those agents.\n- The matrix $w$ has row rank $n$ over $\\mathbb R$.\n- Its optimal pairwise maximin share (PMMS) score satisfies $\\rho(w)\\le q$.\n\nThe constants $C,q,M_0,T$ may depend on $B$ and are shared by all admissible triples $(n,m,r)$. The profile may depend on the triple.\n\n> Fourth, decide whether distinct full-rank strict rankings admit a uniform barrier below one with $O(m)$ weights when $m/n$ is bounded and $r=\\omega(\\sqrt m)$",
+          "title": "Linear-weight PMMS barriers with large padding",
+          "value": "Formalizes the joint requirement of linear positive integer weights, pairwise distinct strict rankings and full real row rank for a uniform separation of the optimal PMMS score from one in the large-padding regime."
+        },
+        "zh": {
+          "statement": "固定物品数与代理人数之比的一个正整数上界 $B$。是否存在正整数 $C,M_0,T$ 和满足 $0<q<1$ 的有理数 $q$，使得对每个满足 $n\\ge 3$、$r\\ge 0$、$m=n+6+r$、$m\\le Bn$、$m\\ge M_0$ 和 $r\\ge T\\sqrt m$ 的规模，都能在 $n$ 名代理人和 $m$ 件物品上选出一个加性估值剖面 $w$，同时满足以下条件？\n\n- 每个权重 $w_{ig}$ 都是至多 $Cm$ 的正整数。\n- 每名代理人的单件物品价值严格排序，且任意两名代理人的排序不同，即至少有一对物品在两人的排序中次序相反。\n- 权重矩阵 $w$ 在实数域上的行秩为 $n$。\n- 最优两两最大最小份额（PMMS）得分满足 $\\rho(w)\\le q$。\n\n常数 $C,q,M_0,T$ 可依赖于 $B$，对该上界下的所有合格三元组 $(n,m,r)$ 通用。估值剖面可随三元组选择。",
+          "title": "线性权重下的大填充量 PMMS 屏障",
+          "value": "精确表述大填充量下的联合要求，使同一个剖面具备线性有界的正整数权重、两两不同的严格排序和实数域满行秩，并使最优 PMMS 得分与一保持一致间隔。"
+        }
+      }
+    }
+  }
 }
